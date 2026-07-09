@@ -1,0 +1,78 @@
+// This file defines the shape of our database.
+// Every model below becomes a table. Prisma reads this file and
+// generates a fully-typed client so we never write raw SQL by hand.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// A registered user of the blog.
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String // stored as a bcrypt hash, never plain text
+  bio       String?
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  posts    Post[]
+  comments Comment[]
+}
+
+// A single blog post.
+model Post {
+  id            String    @id @default(cuid())
+  title         String
+  slug          String    @unique
+  summary       String
+  content       String // stored as HTML/markdown text
+  coverImageUrl String?
+  status        String    @default("draft") // "draft" | "published"
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id])
+
+  comments Comment[]
+
+  @@index([authorId])
+  @@index([categoryId])
+  @@index([status])
+}
+
+// A category used to group and filter posts.
+model Category {
+  id    String @id @default(cuid())
+  name  String @unique
+  slug  String @unique
+  color String @default("rust") // used for the little category badge color
+
+  posts Post[]
+}
+
+// A comment left by a logged-in user on a post.
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+
+  postId String
+  post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+}

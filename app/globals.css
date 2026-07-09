@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink dark:bg-paper-dark dark:text-ink-light;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper grain texture across the whole site */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: theme("backgroundImage.grain");
+  opacity: 0.6;
+}
+
+::selection {
+  @apply bg-rust-200 text-rust-900;
+}
+
+/* Custom scrollbar to match the warm theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-sepia/30 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-sepia/50;
+}
+
+/* Rich-text post content styling */
+.prose-editorial {
+  font-family: var(--font-serif);
+  @apply text-[1.15rem] leading-[1.85] text-ink dark:text-ink-light;
+}
+.prose-editorial p {
+  @apply mb-6;
+}
+.prose-editorial h2 {
+  @apply font-serif text-2xl md:text-3xl font-semibold mt-12 mb-4 text-ink dark:text-ink-light;
+}
+.prose-editorial h3 {
+  @apply font-serif text-xl md:text-2xl font-semibold mt-8 mb-3;
+}
+.prose-editorial blockquote {
+  @apply border-l-4 border-rust-400 pl-6 italic text-sepia my-8 text-xl;
+}
+.prose-editorial ul,
+.prose-editorial ol {
+  @apply mb-6 pl-6 space-y-2;
+}
+.prose-editorial ul {
+  @apply list-disc;
+}
+.prose-editorial ol {
+  @apply list-decimal;
+}
+.prose-editorial a {
+  @apply text-rust-500 underline decoration-rust-300 underline-offset-4 hover:text-rust-600;
+}
+.prose-editorial img {
+  @apply rounded-xl my-8 shadow-card;
+}
+.prose-editorial code {
+  @apply bg-rust-50 dark:bg-rust-900/30 px-1.5 py-0.5 rounded text-sm font-mono text-rust-700 dark:text-rust-300;
+}
+.prose-editorial hr {
+  @apply my-10 border-sepia/20;
+}
+
+/* Simple fade/slide entrance used across cards and page sections */
+.animate-stagger > * {
+  animation: fade-up 0.5s ease-out both;
+}
+.animate-stagger > *:nth-child(1) { animation-delay: 0.03s; }
+.animate-stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.animate-stagger > *:nth-child(3) { animation-delay: 0.13s; }
+.animate-stagger > *:nth-child(4) { animation-delay: 0.18s; }
+.animate-stagger > *:nth-child(5) { animation-delay: 0.23s; }
+.animate-stagger > *:nth-child(6) { animation-delay: 0.28s; }
+
+/* Torn-paper style divider used between sections */
+.paper-divider {
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    theme("colors.sepia") 0,
+    theme("colors.sepia") 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  opacity: 0.25;
+}
