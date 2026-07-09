@@ -1,212 +1,178 @@
-# MyBlog — A Personal Blog Platform
+# MyBlog — Full Stack Personal Blogging Platform
 
-A full-stack personal blogging website built for the Zynvex Solutions internship capstone project. You can register an account, write and publish posts with cover images, organize them into categories, and let readers leave comments — all wrapped in a warm, editorial "notebook" design.
+**Capstone Project Report — Full Stack Development Internship**
 
-This README explains what the project is, how it's built, and exactly how to get it running on your own computer, step by step.
-
----
-
-## What this project does
-
-MyBlog is a real, working blog — not a demo. Once it's running, you can:
-
-- **Create an account** and log in securely (passwords are hashed, never stored in plain text)
-- **Write, edit, and delete posts**, with a title, summary, full content, category, and cover image
-- **Save posts as drafts** or publish them straight away
-- **Upload images** for post covers and your profile picture — they're saved right on your computer, no cloud account needed
-- **Search and filter** posts by keyword and category, live as you type
-- **Comment** on any published post (you must be logged in; you can only delete your own comments)
-- **See your stats** on a personal dashboard — total posts, published vs. drafts, categories used
-- **Switch between light and dark mode**, saved for next time you visit
-- **Browse comfortably on any device** — phone, tablet, or desktop
-
----
-
-## The tech stack (and why each piece was chosen)
-
-This project intentionally uses a **simpler stack** than the original project brief (which used Supabase + PostgreSQL + cloud storage). That stack needs multiple external accounts and API keys before you can even run it once — great for a real production deployment, but a lot of friction while you're still learning. Everything below runs **entirely on your own computer**, with zero sign-ups required.
-
-| Piece | What it's for | Why this choice |
-|---|---|---|
-| **Next.js 14** | The main framework — handles pages, routing, and the backend API, all in one project | The industry-standard React framework; one codebase instead of a separate frontend/backend |
-| **TypeScript** | Adds type-checking to JavaScript | Catches mistakes while you type, before you even run the code |
-| **Tailwind CSS** | Styling, using small utility classes | Fast to write, keeps the design consistent everywhere |
-| **SQLite** (via Prisma) | The database — stores users, posts, categories, comments | It's just **one file** on your computer (`prisma/dev.db`). No server to install, no cloud account, no connection strings to get wrong |
-| **Prisma ORM** | Lets you work with the database using normal TypeScript instead of raw SQL | Auto-generates a fully-typed client from `schema.prisma`, so mistakes get caught immediately |
-| **bcryptjs** | Hashes passwords before storing them | Industry-standard password security |
-| **jsonwebtoken (JWT)** | Creates the secure "you're logged in" token stored in a cookie | Simple, well-understood way to handle sessions |
-| **Zod** | Defines validation rules for every form (email format, password length, etc.) | One set of rules shared by both the form and the server, so nothing slips through |
-| **React Hook Form** | Manages form state, typing, and validation errors | Much less code than writing your own form logic by hand |
-| **Zustand** | Small global state store, used for "who's logged in right now" | Simpler than Redux/Context for a project this size |
-| **Local file storage** | Uploaded images are saved into `/public/uploads` | No cloud storage account needed — the image is just a file sitting in your project |
-
-**In short: everything the original brief needed (accounts, posts, images, search, comments, a dashboard, dark mode, responsive design) is here — it's just built on tools that don't need any external sign-ups to run.**
-
----
-
-## Before you start: what you need installed
-
-You only need **one thing** installed on your computer:
-
-- **Node.js** (version 18 or newer) — [download it here](https://nodejs.org). Choose the "LTS" version.
-
-That's it. Everything else (the database, the styling tools, all libraries) gets installed automatically in the next step.
-
-To check if Node is already installed, open a terminal (Command Prompt, PowerShell, or Terminal on Mac) and type:
-
-```bash
-node -v
-```
-
-If you see a version number like `v18.x.x` or higher, you're good to go. If you get an error, install Node.js first.
-
----
-
-## Step-by-step setup
-
-### 1. Unzip the project
-
-Unzip this folder wherever you'd like to work on it, then open a terminal **inside that folder**.
-
-> **Tip:** In most file explorers, you can right-click inside the folder and choose "Open in Terminal" or "Open PowerShell window here."
-
-### 2. Install all dependencies
-
-```bash
-npm install
-```
-
-This downloads everything the project needs (Next.js, Prisma, Tailwind, etc.) into a `node_modules` folder. It can take a minute or two — that's normal.
-
-### 3. Set up the database
-
-The `.env` file is already included and pre-filled with working defaults, so you don't need to create or edit anything. Just run:
-
-```bash
-npx prisma generate
-npx prisma migrate dev --name init
-```
-
-- The first command generates Prisma's database client based on `schema.prisma`.
-- The second command creates the actual SQLite database file (`prisma/dev.db`) with all the tables (users, posts, categories, comments) already set up.
-
-You'll see Prisma ask you to confirm the migration name — the `--name init` flag already answers that for you, so it should run without stopping to ask anything.
-
-### 4. Add some example content (optional but recommended)
-
-```bash
-npm run seed
-```
-
-This fills the empty database with a demo account and a handful of example posts, so the site looks alive the moment you open it instead of being completely empty. It prints out a demo login when it's done:
-
-```
-Email:    demo@myblog.com
-Password: password123
-```
-
-Feel free to log in with that account to explore, or skip this step and register your own fresh account instead.
-
-### 5. Run the project
-
-```bash
-npm run dev
-```
-
-Then open your browser to:
-
-```
-http://localhost:3000
-```
-
-That's it — your blog is running locally on your own computer.
-
----
-
-## Everyday commands, once it's set up
-
-You won't need to repeat the setup above every time. Once it's done once, starting the project again is just:
-
-```bash
-npm run dev
-```
-
-| Command | What it does |
+| | |
 |---|---|
-| `npm run dev` | Starts the site at `http://localhost:3000` (use this while working on it) |
-| `npm run build` | Builds an optimized production version |
-| `npm start` | Runs the production build (run `npm run build` first) |
-| `npm run seed` | Adds example content again (safe to re-run, won't create duplicates) |
-| `npx prisma studio` | Opens a visual browser for your database in a new tab — handy for peeking at your data |
+| **Intern Name** | Samrina Manahil |
+| **Intern ID** | ZYNVEX-CERT-0114 |
+| **Internship Domain** | Full Stack Development |
+| **Organization** | Zynvex Solutions |
+| **Project Title** | MyBlog — Full Stack Personal Blog Platform |
 
 ---
 
-## Project structure — where to find things
+## 1. Project Overview
 
-```
+MyBlog is a complete, production-style personal blogging platform that allows users to register an account, write and publish blog posts, upload images, organize content into categories, and engage with other users' posts through comments.
+
+The project was built to function as a real, usable product rather than a simplified demo — covering the full lifecycle of a blogging application: user authentication, content creation and management, media handling, search and discovery, and deployment to a live, publicly accessible environment.
+
+Both the frontend (the interface users interact with) and the backend (business logic, authentication, and database operations) are implemented within a single unified codebase using Next.js, following modern full-stack development practices.
+
+---
+
+## 2. Objective
+
+The objective of this project was to independently design, build, and deploy a full-stack web application that demonstrates practical competency across:
+
+- Frontend development and responsive UI/UX design
+- Backend API design and server-side logic
+- Relational database design and management
+- User authentication and security best practices
+- Form validation and error handling
+- File/image upload handling
+- Cloud deployment and environment configuration
+- Debugging and troubleshooting real-world development issues
+
+---
+
+## 3. Core Features
+
+### 3.1 User Authentication
+Users can register with a name, email, and password. Passwords are never stored in plain text — they are hashed using bcrypt before being saved to the database. Login sessions are managed using signed JWT (JSON Web Tokens) stored in secure, HTTP-only cookies, preventing client-side script access to session data.
+
+### 3.2 Post Management (Full CRUD)
+Authenticated users can create, read, update, and delete their own blog posts. Each post includes a title, short summary, full content body, an optional category, and an optional cover image. Posts can be saved as a **draft** for later editing or **published** immediately, giving users control over their publishing workflow.
+
+### 3.3 Image Uploads
+Users can upload a cover image for each post and a profile picture for their account. Uploaded files are validated for type and size before being accepted.
+
+### 3.4 Search and Category Filtering
+The homepage includes a live search bar that filters posts by keyword in real time, alongside category filter buttons. Both filters can be combined simultaneously to narrow results.
+
+### 3.5 Comments
+Logged-in users can leave comments on any published post. Users are restricted to deleting only their own comments, enforced at the API level, not just hidden in the UI.
+
+### 3.6 Personal Dashboard
+Each user has a private dashboard displaying their own content statistics: total posts, published vs. draft counts, and number of categories used, along with quick access to create, edit, or delete their posts.
+
+### 3.7 Dark Mode
+A theme toggle allows users to switch between light and dark modes, with the preference persisted in the browser for future visits.
+
+### 3.8 Responsive Design
+The interface is fully responsive, adapting cleanly across mobile, tablet, and desktop screen sizes.
+
+---
+
+## 4. Technology Stack
+
+### Frontend
+| Technology | Role |
+|---|---|
+| **Next.js 14** (App Router) | Core framework handling routing, server-side rendering, and API routes |
+| **TypeScript** | Static type checking to reduce runtime errors and improve code reliability |
+| **Tailwind CSS** | Utility-first CSS framework for consistent, maintainable styling |
+| **React Hook Form** | Efficient form state management and validation handling |
+| **Zod** | Schema-based validation, shared across both client and server for consistent rule enforcement |
+| **Zustand** | Lightweight global state management for authentication state |
+
+### Backend
+| Technology | Role |
+|---|---|
+| **Next.js API Routes** | RESTful backend endpoints for authentication, posts, comments, and uploads — no separate server required |
+| **Prisma ORM** | Type-safe database access layer; auto-generates a fully typed client from the schema definition |
+| **PostgreSQL** | Relational database storing all application data (users, posts, categories, comments) |
+| **Neon** | Serverless PostgreSQL hosting provider, used to host the production database |
+
+### Authentication & Security
+| Technology | Role |
+|---|---|
+| **bcryptjs** | One-way password hashing |
+| **jsonwebtoken (JWT)** | Signed session tokens for authentication |
+| **HTTP-only cookies** | Secure client-side session storage, inaccessible to JavaScript |
+
+### Deployment
+| Technology | Role |
+|---|---|
+| **Vercel** | Hosting platform for the live application, with automatic build and deployment |
+| **Git & GitHub** | Version control and source code hosting |
+
+---
+
+## 5. Database Design
+
+The application uses a relational schema with four core models, managed through Prisma:
+
+- **User** — stores account credentials, profile information (name, bio, avatar), and timestamps
+- **Post** — stores blog post content, publication status, and foreign key relationships to its author and category
+- **Category** — stores reusable content categories that posts can be filtered and grouped by
+- **Comment** — stores user comments, linked to both the post and the commenting user
+
+Relationships are enforced at the database level, including cascading deletes (e.g., deleting a post automatically removes its associated comments) to maintain data integrity.
+
+---
+
+## 6. System Architecture
+
 myblog/
-├── app/                      All pages and API routes (Next.js "App Router")
-│   ├── page.tsx               Homepage (post grid, search, category filters)
-│   ├── login/, register/      Auth pages
-│   ├── dashboard/             Your private dashboard + post editor
-│   ├── post/[slug]/           Public post reading page + comments
-│   ├── profile/                Edit your profile page
-│   ├── about/                  About page
-│   └── api/                    All backend logic (auth, posts, comments, uploads...)
-├── components/                Reusable UI pieces (Navbar, PostCard, forms, etc.)
-├── lib/                       Shared logic: database connection, auth helpers, validation rules
+├── app/
+│   ├── page.tsx                 Homepage — post feed, search, category filters
+│   ├── login/ , register/       Authentication pages
+│   ├── dashboard/                User dashboard and post editor (create/edit)
+│   ├── post/[slug]/              Public post view with comment section
+│   ├── profile/                   Profile management page
+│   ├── about/                     Static informational page
+│   └── api/                       Backend REST endpoints
+│       ├── auth/                    Register, login, logout, session check
+│       ├── posts/                   Post CRUD operations
+│       ├── posts/[id]/comments/     Comment operations per post
+│       ├── categories/              Category listing and creation
+│       ├── upload/                  Image upload handling
+│       └── profile/                 Profile update endpoint
+├── components/                   Reusable UI components
+├── lib/                           Shared utilities — database client, auth logic, validation schemas
 ├── prisma/
-│   ├── schema.prisma           Defines the database structure (the 4 tables)
-│   ├── seed.js                 Fills the database with example content
-│   └── dev.db                  The actual database file (created after step 3 above)
-├── public/uploads/            Where uploaded images are physically stored
-└── .env                        Configuration (already filled in, no editing needed)
-```
-
-**A good place to start exploring the code:**
-1. `prisma/schema.prisma` — see the whole data model in one place
-2. `app/api/posts/route.ts` — see how creating/listing posts actually works
-3. `app/page.tsx` — see how the homepage pulls it all together
+│   ├── schema.prisma               Database schema definition
+│   └── seed.js                     Database seeding script for demo content
+└── public/uploads/                Local storage path for uploaded media
 
 ---
 
-## Common issues and how to fix them
+## 7. Deployment
 
-**"Cannot find module" or install errors**
-Delete the `node_modules` folder and the `package-lock.json` file, then run `npm install` again.
+The application is deployed on **Vercel**, using **Neon** as the production PostgreSQL database provider.
 
-**"Port 3000 is already in use"**
-Something else is already running on that port. Either close it, or run `npm run dev -- -p 3001` to use a different port.
+A key configuration detail: Vercel caches project dependencies between deployments, which can prevent Prisma's client from automatically regenerating. To address this, the build script was explicitly configured as:
 
-**Database errors after pulling changes / weird data issues**
-You can safely reset the database and start fresh:
-```bash
-npx prisma migrate reset
-npm run seed
+```json
+"build": "prisma generate && next build"
 ```
-This deletes all current data and recreates the tables from scratch — useful if something got into a broken state while you were experimenting.
 
-**Uploaded images aren't showing up**
-Make sure the `public/uploads` folder exists (it should already be there with a `.gitkeep` file inside it). If you deleted it by accident, just create an empty `public/uploads` folder again.
-
-**Changes to `schema.prisma` aren't taking effect**
-Any time you edit `prisma/schema.prisma`, you need to run this again:
-```bash
-npx prisma generate
-npx prisma migrate dev
-```
+This guarantees the Prisma client is always regenerated against the current schema on every deployment, preventing stale-client errors in production.
 
 ---
 
-## About the design
+## 8. Challenges Encountered and Resolved
 
-The visual theme is meant to feel like a warm, personal notebook rather than a corporate dashboard — a cream paper background, serif headings, a rust-orange and moss-green color pairing, and a small "folded corner" detail on every post card as a nod to a dog-eared page. Dark mode keeps the same warmth with deep ink tones instead of pure black.
+During development, several real-world issues were identified and resolved, reflecting practical debugging experience:
+
+1. **Form validation failing silently** — Input fields appeared filled but were flagged as empty on submission. Root cause: custom form components were not forwarding refs to `react-hook-form`, breaking its ability to read input values. Resolved by wrapping components in `React.forwardRef`.
+
+2. **Database strategy pivot** — The project initially targeted a fully local SQLite-based setup for simplicity, then was migrated to a hosted PostgreSQL (Neon) database to support production deployment on Vercel, which does not provide persistent local file storage.
+
+3. **Vercel build failures with Prisma** — Production builds failed due to Prisma's client not regenerating automatically under Vercel's dependency caching. Resolved by explicitly chaining `prisma generate` into the build command.
+
+4. **Git remote configuration conflicts** — Resolved repository linkage issues during the GitHub push process by correctly clearing and reassigning the Git remote origin.
 
 ---
 
-## Credits
+## 9. Design Approach
 
-Built as a capstone project for the Full Stack Development internship at Zynvex Solutions.
+The interface was designed to feel like a warm, personal notebook rather than a generic dashboard — using a cream paper-toned background, serif typography for headings, a rust-orange and moss-green color palette, and a folded-corner visual detail on post cards. Dark mode preserves this same warmth using deep ink tones rather than pure black, maintaining visual consistency across both themes.
 
-**Intern:** Samrina Manahil
-**Intern ID:** ZYNVEX-CERT-0114
+---
+
+## 10. Conclusion
+
+This project demonstrates end-to-end full-stack development capability — from database design and secure authentication, through building a complete content management workflow, to deploying and debugging a live production application. It reflects not only feature implementation but also practical problem-solving through real deployment and integration challenges encountered along the way.
