@@ -113,72 +113,7 @@ Relationships are enforced at the database level, including cascading deletes (e
 
 ---
 
-## 6. System Architecture
-
-myblog/
-├── app/
-│   ├── api/
-│   │   ├── auth/
-│   │   │   ├── login/
-│   │   │   ├── logout/
-│   │   │   ├── me/
-│   │   │   └── register/
-│   │   ├── categories/
-│   │   ├── comments/
-│   │   │   └── [id]/
-│   │   ├── posts/
-│   │   │   ├── [id]/
-│   │   │   │   └── comments/
-│   │   ├── profile/
-│   │   └── upload/
-│   ├── about/
-│   ├── dashboard/
-│   │   ├── edit/
-│   │   │   └── [id]/
-│   │   └── new/
-│   ├── login/
-│   ├── post/
-│   │   └── [slug]/
-│   ├── profile/
-│   ├── register/
-│   ├── globals.css
-│   ├── layout.tsx
-│   ├── not-found.tsx
-│   └── page.tsx
-├── components/
-│   ├── AuthInitializer.tsx
-│   ├── AuthShell.tsx
-│   ├── CommentSection.tsx
-│   ├── Footer.tsx
-│   ├── FormField.tsx
-│   ├── Navbar.tsx
-│   ├── PostCard.tsx
-│   ├── PostEditor.tsx
-│   ├── ThemeInitializer.tsx
-│   └── ThemeToggle.tsx
-├── lib/
-│   ├── auth.ts
-│   ├── db.ts
-│   ├── store.ts
-│   ├── utils.ts
-│   └── validation.ts
-├── prisma/
-│   ├── schema.prisma
-│   └── seed.js
-├── public/
-│   └── uploads/
-├── .env.example
-├── .gitignore
-├── next.config.mjs
-├── package.json
-├── postcss.config.mjs
-├── README.md
-├── tailwind.config.ts
-└── tsconfig.json
-
----
-
-## 7. Deployment
+## 6. Deployment
 
 The application is deployed on **Vercel**, using **Neon** as the production PostgreSQL database provider.
 
@@ -192,7 +127,7 @@ This guarantees the Prisma client is always regenerated against the current sche
 
 ---
 
-## 8. Challenges Encountered and Resolved
+## 7. Challenges Encountered and Resolved
 
 During development, several real-world issues were identified and resolved, reflecting practical debugging experience:
 
@@ -206,12 +141,12 @@ During development, several real-world issues were identified and resolved, refl
 
 ---
 
-## 9. Design Approach
+## 8. Design Approach
 
 The interface was designed to feel like a warm, personal notebook rather than a generic dashboard — using a cream paper-toned background, serif typography for headings, a rust-orange and moss-green color palette, and a folded-corner visual detail on post cards. Dark mode preserves this same warmth using deep ink tones rather than pure black, maintaining visual consistency across both themes.
 
 ---
 
-## 10. Conclusion
+## 9. Conclusion
 
 This project demonstrates end-to-end full-stack development capability — from database design and secure authentication, through building a complete content management workflow, to deploying and debugging a live production application. It reflects not only feature implementation but also practical problem-solving through real deployment and integration challenges encountered along the way.
