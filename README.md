@@ -117,25 +117,64 @@ Relationships are enforced at the database level, including cascading deletes (e
 
 myblog/
 ├── app/
-│   ├── page.tsx                 Homepage — post feed, search, category filters
-│   ├── login/ , register/       Authentication pages
-│   ├── dashboard/                User dashboard and post editor (create/edit)
-│   ├── post/[slug]/              Public post view with comment section
-│   ├── profile/                   Profile management page
-│   ├── about/                     Static informational page
-│   └── api/                       Backend REST endpoints
-│       ├── auth/                    Register, login, logout, session check
-│       ├── posts/                   Post CRUD operations
-│       ├── posts/[id]/comments/     Comment operations per post
-│       ├── categories/              Category listing and creation
-│       ├── upload/                  Image upload handling
-│       └── profile/                 Profile update endpoint
-├── components/                   Reusable UI components
-├── lib/                           Shared utilities — database client, auth logic, validation schemas
+│   ├── api/
+│   │   ├── auth/
+│   │   │   ├── login/
+│   │   │   ├── logout/
+│   │   │   ├── me/
+│   │   │   └── register/
+│   │   ├── categories/
+│   │   ├── comments/
+│   │   │   └── [id]/
+│   │   ├── posts/
+│   │   │   ├── [id]/
+│   │   │   │   └── comments/
+│   │   ├── profile/
+│   │   └── upload/
+│   ├── about/
+│   ├── dashboard/
+│   │   ├── edit/
+│   │   │   └── [id]/
+│   │   └── new/
+│   ├── login/
+│   ├── post/
+│   │   └── [slug]/
+│   ├── profile/
+│   ├── register/
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── not-found.tsx
+│   └── page.tsx
+├── components/
+│   ├── AuthInitializer.tsx
+│   ├── AuthShell.tsx
+│   ├── CommentSection.tsx
+│   ├── Footer.tsx
+│   ├── FormField.tsx
+│   ├── Navbar.tsx
+│   ├── PostCard.tsx
+│   ├── PostEditor.tsx
+│   ├── ThemeInitializer.tsx
+│   └── ThemeToggle.tsx
+├── lib/
+│   ├── auth.ts
+│   ├── db.ts
+│   ├── store.ts
+│   ├── utils.ts
+│   └── validation.ts
 ├── prisma/
-│   ├── schema.prisma               Database schema definition
-│   └── seed.js                     Database seeding script for demo content
-└── public/uploads/                Local storage path for uploaded media
+│   ├── schema.prisma
+│   └── seed.js
+├── public/
+│   └── uploads/
+├── .env.example
+├── .gitignore
+├── next.config.mjs
+├── package.json
+├── postcss.config.mjs
+├── README.md
+├── tailwind.config.ts
+└── tsconfig.json
 
 ---
 
